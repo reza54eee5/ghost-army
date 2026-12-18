@@ -46,7 +46,7 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npx remotion browser ensure
       - name: Render frames ${{ matrix.from }}-${{ matrix.to }}
-        run: npx remotion render src/index.ts Film chunk_${{ matrix.i }}.mp4 --frames=${{ matrix.from }}-${{ matrix.to }} --scale=0.6667 --gl=swangle --concurrency=3 --timeout=240000 --muted --crf=16 --props='{"noAudio":true}'
+        run: npx remotion render src/index.ts Film chunk_${{ matrix.i }}.mp4 --frames=${{ matrix.from }}-${{ matrix.to }} --scale=0.75 --gl=swangle --concurrency=3 --timeout=240000 --muted --crf=16 --props='{"noAudio":true}'
       - uses: actions/upload-artifact@v4
         with:
           name: chunk-${{ matrix.i }}
