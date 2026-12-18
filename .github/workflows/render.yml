@@ -27,7 +27,7 @@ jobs:
       - run: npm install --no-audit --no-fund
       - id: p
         run: echo "matrix=$(node tools/plan.mjs 14)" >> "$GITHUB_OUTPUT"
-      - run: tar --exclude=node_modules -czf prepared.tgz . && ls -la prepared.tgz
+      - run: tar --exclude=node_modules --exclude=.git -czf /tmp/prepared.tgz . && mv /tmp/prepared.tgz . && ls -la prepared.tgz
       - uses: actions/upload-artifact@v4
         with: { name: prepared, path: prepared.tgz }
   render:
